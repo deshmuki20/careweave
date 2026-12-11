@@ -1,4 +1,16 @@
 const API_BASE = (
+  export function getGuestId(): string {
+  if (typeof window === "undefined") return "server-guest";
+
+  let id = localStorage.getItem("careweave_guest_id");
+
+  if (!id) {
+    id = crypto.randomUUID();
+    localStorage.setItem("careweave_guest_id", id);
+  }
+
+  return id;
+}
   process.env.NEXT_PUBLIC_API_URL ||
   "http://localhost:8000/api/v1"
 ).replace(/\/+$/, "");
@@ -24,7 +36,7 @@ export async function apiRequest<T>(
 ): Promise<T> {
   const token = getStoredToken();
   const headers = new Headers(options.headers || {});
-
+headers.set("X-Guest-ID", getGuestId());
   if (token) {
     headers.set("Authorization", `Bearer ${token}`);
   }
