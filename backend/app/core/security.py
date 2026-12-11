@@ -1,5 +1,6 @@
 """Authentication, RBAC, Cognito/Local JWT verification, and input sanitization."""
-
+from fastapi import Depends, Header, HTTPException, status
+import uuid
 import html
 import re
 from datetime import datetime, timedelta, timezone
@@ -128,15 +129,33 @@ def decode_access_token(token: str, settings: Optional[Settings] = None) -> Dict
 async def get_current_user(
     credentials: Optional[HTTPAuthorizationCredentials] = Depends(bearer_scheme),
     settings: Settings = Depends(get_settings),
+    guest_id: Optional[str] = Header(default=None, alias="X-Guest-ID"),
 ) -> Dict[str, Any]:
-    """FastAPI dependency returning the authenticated user's claims."""
-    if not credentials or not credentials.credentials:
-        raise HTTPException(
-            status_code=status.HTTP_401_UNAUTHORIZED,
-            detail="Authentication credentials were not provided",
-        )
-    return decode_access_token(credentials.credentials, settings)
+    """Support authenticated users and isolated prototype guest sessions."""
 
+    if credentials and credentials.credentials:
+        return decode_access_token(credentials.credentials, settings)
+
+    if guest_id:
+        try:
+            valid_guest_id = str(uuid.UUID(guest_id))
+        except (ValueError, AttributeError):
+            raise HTTPException(
+                status_code=status.HTTP_400_BAD_REQUEST,
+                detail="Invalid guest session ID",
+            )
+
+        return {
+            "user_id": f"guest_{valid_guest_id}",
+            "email": "guest@careweave.demo",
+            "role": "guest",
+            "name": "Guest User",
+        }
+
+    raise HTTPException(
+        status_code=status.HTTP_401_UNAUTHORIZED,
+        detail="Guest session or authentication credentials required",
+    )
 
 async def require_admin(current_user: Dict[str, Any] = Depends(get_current_user)) -> Dict[str, Any]:
     """RBAC guard ensuring only authorized admin reviewers access admin routes."""
