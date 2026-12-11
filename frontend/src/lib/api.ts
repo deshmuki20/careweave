@@ -1,13 +1,13 @@
 const API_BASE = (
-  process.env.NEXT_PUBLIC_API_URL ||
-  https:careweave-qkxl.onrender.com
+  process.env.NEXT_PUBLIC_API_URL || "https://careweave-qkxl.onrender.com"
 ).replace(/\/+$/, "");
 
 export function getGuestId(): string {
-  if (typeof window === "undefined") return "server-guest";
+  if (typeof window === "undefined") {
+    return "server-guest";
+  }
 
   let id = localStorage.getItem("careweave_guest_id");
-
   if (!id) {
     id = crypto.randomUUID();
     localStorage.setItem("careweave_guest_id", id);
@@ -17,12 +17,16 @@ export function getGuestId(): string {
 }
 
 export function getStoredToken(): string | null {
-  if (typeof window === "undefined") return null;
+  if (typeof window === "undefined") {
+    return null;
+  }
   return localStorage.getItem("careweave_token");
 }
 
 export function setStoredToken(token: string | null): void {
-  if (typeof window === "undefined") return;
+  if (typeof window === "undefined") {
+    return;
+  }
 
   if (token) {
     localStorage.setItem("careweave_token", token);
@@ -44,14 +48,12 @@ export async function apiRequest<T>(
     headers.set("Authorization", `Bearer ${token}`);
   }
 
-  if (
-    !(options.body instanceof FormData) &&
-    !headers.has("Content-Type")
-  ) {
+  if (!(options.body instanceof FormData) && !headers.has("Content-Type")) {
     headers.set("Content-Type", "application/json");
   }
 
-  const res = await fetch(`${API_BASE}${path}`, {
+  const normalizedPath = path.startsWith("/") ? path : `/${path}`;
+  const res = await fetch(`${API_BASE}${normalizedPath}`, {
     ...options,
     headers,
   });
@@ -82,3 +84,4 @@ export async function apiRequest<T>(
 export function getApiBaseUrl(): string {
   return API_BASE;
 }
+
