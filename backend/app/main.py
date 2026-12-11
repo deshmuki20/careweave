@@ -74,11 +74,9 @@ def health_check():
     return {
         "status": "healthy",
         "service": settings.app_name,
-       "providers": {
-    "database": settings.database_provider,
-    "storage": settings.storage_provider,
-},
-            "telemetry": settings.effective_telemetry_provider,
+        "providers": {
+            "database": settings.database_provider,
+            "storage": settings.storage_provider,
         },
         "groq_configured": bool(settings.groq_api_key.strip()),
     }
