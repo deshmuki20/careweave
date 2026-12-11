@@ -1,7 +1,7 @@
 "use client";
 
 import React, { createContext, useCallback, useContext, useEffect, useState } from "react";
-import { apiRequest, getStoredToken, setStoredToken } from "@/lib/api";
+import { apiRequest, getGuestId, getStoredToken, setStoredToken } from "@/lib/api";
 import type { User } from "@/types/careweave";
 
 interface AuthContextValue {
@@ -14,7 +14,16 @@ interface AuthContextValue {
 }
 
 const AuthContext = createContext<AuthContextValue | undefined>(undefined);
-
+function createGuestUser(): User {
+  return {
+    user_id: `guest_${getGuestId()}`,
+    full_name: "Guest User",
+    email: "guest@careweave.demo",
+    role: "guest",
+    phone: null,
+    created_at: new Date().toISOString(),
+  };
+}
 export function AuthProvider({ children }: { children: React.ReactNode }) {
   const [user, setUser] = useState<User | null>(null);
   const [loading, setLoading] = useState(true);
@@ -22,16 +31,21 @@ export function AuthProvider({ children }: { children: React.ReactNode }) {
   const refreshUser = useCallback(async () => {
     const token = getStoredToken();
     if (!token) {
-      setUser(null);
-      setLoading(false);
-      return;
-    }
+  setUser(null);
+  setLoading(false);
+  return;
+}
+    if (!token) {
+  setUser(createGuestUser());
+  setLoading(false);
+  return;
+}
     try {
       const me = await apiRequest<User>("/auth/me");
       setUser(me);
     } catch {
       setStoredToken(null);
-      setUser(null);
+setUser(createGuestUser());
     } finally {
       setLoading(false);
     }
@@ -68,7 +82,7 @@ export function AuthProvider({ children }: { children: React.ReactNode }) {
 
   const logout = () => {
     setStoredToken(null);
-    setUser(null);
+setUser(createGuestUser());
   };
 
   return (
