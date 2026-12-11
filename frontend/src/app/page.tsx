@@ -12,7 +12,6 @@ import {
   Siren,
   Stethoscope,
 } from "lucide-react";
-import { useAuth } from "@/context/AuthContext";
 
 const DOMAINS = [
   {
@@ -42,7 +41,7 @@ const DOMAINS = [
 ];
 
 export default function LandingPage() {
-  const { user } = useAuth();
+  
 
   return (
     <div className="min-h-screen bg-gradient-to-b from-white via-slate-50 to-teal-50/40">
@@ -73,13 +72,12 @@ export default function LandingPage() {
                 className="rounded-xl px-4 py-2 text-sm font-semibold text-slate-700 transition hover:bg-slate-100"
               >
                 Sign In
-              </Link>
-              <Link
-                href="/register"
-                className="inline-flex items-center gap-1.5 rounded-xl bg-teal-600 px-4 py-2 text-sm font-semibold text-white shadow-sm transition hover:bg-teal-700"
-              >
-                Get Started <ArrowRight className="h-4 w-4" />
-              </Link>
+            <Link
+  href="/dashboard"
+  className="rounded-xl bg-teal-600 px-4 py-2 text-sm font-semibold text-white"
+>
+  Open Guest Workspace →
+</Link>
             </>
           )}
         </div>
@@ -102,7 +100,7 @@ export default function LandingPage() {
           </p>
           <div className="mt-8 flex flex-wrap justify-center gap-4">
             <Link
-              href={user ? "/assistant" : "/register"}
+              href="/dashboard"
               className="inline-flex items-center gap-2 rounded-xl bg-teal-600 px-6 py-3 text-sm font-semibold text-white shadow-md transition hover:bg-teal-700"
             >
               Launch CareWeave AI <ArrowRight className="h-4 w-4" />
@@ -112,6 +110,7 @@ export default function LandingPage() {
               className="inline-flex items-center gap-2 rounded-xl border border-slate-300 bg-white px-6 py-3 text-sm font-semibold text-slate-800 transition hover:bg-slate-50"
             >
               Explore Demo Workspace
+      href="/dashboard"
             </Link>
           </div>
         </section>
