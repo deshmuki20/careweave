@@ -1,8 +1,8 @@
 "use client";
 
-import React, { useEffect, useState } from "react";
+import React, { useState } from "react";
 import Link from "next/link";
-import { usePathname, useRouter } from "next/navigation";
+import { usePathname } from "next/navigation";
 import {
   Activity,
   Bot,
@@ -41,16 +41,8 @@ export function AppShell({
   subtitle?: string;
   children: React.ReactNode;
 }) {
-  const { user, loading, logout } = useAuth();
-  const pathname = usePathname();
-  const router = useRouter();
-  const [mobileOpen, setMobileOpen] = useState(false);
-
-  useEffect(() => {
-    if (!loading && !user) {
-      router.push("/login");
-    }
-  }, [loading, user, router]);
+  const { user, loading } = useAuth();
+const pathname = usePathname();
 
   if (loading || !user) {
     return (
@@ -143,9 +135,16 @@ export function AppShell({
   return (
     <div className="min-h-screen bg-slate-50 lg:flex">
       {/* Desktop Sidebar */}
-      <aside className="hidden w-64 shrink-0 border-r border-slate-200 bg-white lg:block">
-        <div className="sticky top-0 h-screen overflow-y-auto">{navContent}</div>
-      </aside>
+      <div className="mt-6 border-t border-slate-200 pt-4">
+  <div className="rounded-xl bg-teal-50 px-3 py-3">
+    <p className="text-sm font-semibold text-teal-800">
+      Guest Demo Mode
+    </p>
+    <p className="mt-1 text-xs text-teal-700">
+      Exploring CareWeave AI
+    </p>
+  </div>
+</div>
 
       {/* Mobile Drawer */}
       {mobileOpen && (
