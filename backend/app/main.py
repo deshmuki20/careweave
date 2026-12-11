@@ -31,10 +31,9 @@ async def lifespan(_app: FastAPI):
         "Starting CareWeave AI backend",
         extra={
             "extra_fields": {
-                "db_provider": settings.database_provider,
-                "storage_provider": settings.effective_storage_provider,
-                "auth_provider": settings.effective_auth_provider,
-                "env": settings.app_env,
+               "db_provider": settings.database_provider,
+"storage_provider": settings.storage_provider,
+"env": settings.app_env,
             }
         },
     )
