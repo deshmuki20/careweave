@@ -14,6 +14,7 @@ interface AuthContextValue {
 }
 
 const AuthContext = createContext<AuthContextValue | undefined>(undefined);
+
 function createGuestUser(): User {
   return {
     user_id: `guest_${getGuestId()}`,
@@ -24,6 +25,7 @@ function createGuestUser(): User {
     created_at: new Date().toISOString(),
   };
 }
+
 export function AuthProvider({ children }: { children: React.ReactNode }) {
   const [user, setUser] = useState<User | null>(null);
   const [loading, setLoading] = useState(true);
@@ -31,21 +33,17 @@ export function AuthProvider({ children }: { children: React.ReactNode }) {
   const refreshUser = useCallback(async () => {
     const token = getStoredToken();
     if (!token) {
-  setUser(null);
-  setLoading(false);
-  return;
-}
-    if (!token) {
-  setUser(createGuestUser());
-  setLoading(false);
-  return;
-}
+      setUser(createGuestUser());
+      setLoading(false);
+      return;
+    }
+
     try {
       const me = await apiRequest<User>("/auth/me");
       setUser(me);
     } catch {
       setStoredToken(null);
-setUser(createGuestUser());
+      setUser(createGuestUser());
     } finally {
       setLoading(false);
     }
@@ -82,7 +80,7 @@ setUser(createGuestUser());
 
   const logout = () => {
     setStoredToken(null);
-setUser(createGuestUser());
+    setUser(createGuestUser());
   };
 
   return (
