@@ -1,5 +1,9 @@
 const API_BASE = (
-  export function getGuestId(): string {
+  process.env.NEXT_PUBLIC_API_URL ||
+  "http://localhost:8000/api/v1"
+).replace(/\/+$/, "");
+
+export function getGuestId(): string {
   if (typeof window === "undefined") return "server-guest";
 
   let id = localStorage.getItem("careweave_guest_id");
@@ -11,9 +15,6 @@ const API_BASE = (
 
   return id;
 }
-  process.env.NEXT_PUBLIC_API_URL ||
-  "http://localhost:8000/api/v1"
-).replace(/\/+$/, "");
 
 export function getStoredToken(): string | null {
   if (typeof window === "undefined") return null;
@@ -36,7 +37,9 @@ export async function apiRequest<T>(
 ): Promise<T> {
   const token = getStoredToken();
   const headers = new Headers(options.headers || {});
-headers.set("X-Guest-ID", getGuestId());
+
+  headers.set("X-Guest-ID", getGuestId());
+
   if (token) {
     headers.set("Authorization", `Bearer ${token}`);
   }
@@ -57,13 +60,13 @@ headers.set("X-Guest-ID", getGuestId());
     return undefined as T;
   }
 
-  const text = await res.text();
+  const responseText = await res.text();
   let data: unknown = null;
 
   try {
-    data = text ? JSON.parse(text) : null;
+    data = responseText ? JSON.parse(responseText) : null;
   } catch {
-    data = { detail: text };
+    data = { detail: responseText };
   }
 
   if (!res.ok) {
