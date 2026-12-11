@@ -1,6 +1,6 @@
 "use client";
 
-import React, { useState } from "react";
+import { useState } from "react";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
 import {
@@ -131,7 +131,7 @@ const pathname = usePathname();
       </div>
     </div>
   );
-
+const [mobileOpen, setMobileOpen] = useState(false);
   return (
     <div className="min-h-screen bg-slate-50 lg:flex">
       {/* Desktop Sidebar */}
