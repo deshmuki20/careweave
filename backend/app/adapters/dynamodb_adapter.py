@@ -173,6 +173,20 @@ class TableRepository:
             return deleted
 
 
-def get_repository(table_name: str) -> TableRepository:
-    """Factory helper returning a TableRepository instance."""
+def get_repository(table_name: str):
+    """Return the configured database repository."""
+
+    if table_name not in TABLE_SCHEMAS:
+        raise ValueError(f"Unknown table name: {table_name}")
+
+    settings = get_settings()
+
+    if settings.database_provider.lower() == "supabase":
+        from app.adapters.supabase_adapter import SupabaseTableRepository
+
+        return SupabaseTableRepository(
+            table_name,
+            TABLE_SCHEMAS[table_name],
+        )
+
     return TableRepository(table_name)
