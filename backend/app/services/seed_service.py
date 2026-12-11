@@ -2,7 +2,7 @@
 
 from datetime import datetime, timezone
 from typing import Dict, List
-
+from app.core.config import get_settings
 from app.adapters.dynamodb_adapter import get_repository
 from app.core.logging import get_logger
 from app.core.security import hash_password
