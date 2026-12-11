@@ -159,7 +159,9 @@ SAMPLE_EMERGENCY_FACILITIES: List[Dict] = [
 def seed_initial_data() -> None:
     """Idempotently populate synthetic sample doctors, demo users, and starter workflows."""
     now = datetime.now(timezone.utc).isoformat()
-
+if not get_settings().seed_demo_data:
+        logger.info("Demo users and workflows seeding disabled.")
+        return
     doctors_repo = get_repository("doctors")
     if not doctors_repo.scan_all():
         for doc in SAMPLE_DOCTORS:
