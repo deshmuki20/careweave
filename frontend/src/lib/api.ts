@@ -1,4 +1,8 @@
-const API_BASE = process.env.NEXT_PUBLIC_API_URL=https:YOUR-APPSAIL-DOMAIN/api/v1;
+const API_BASE = (
+  process.env.NEXT_PUBLIC_API_URL ||
+  "http://localhost:8000/api/v1"
+).replace(/\/+$/, "");
+
 export function getStoredToken(): string | null {
   if (typeof window === "undefined") return null;
   return localStorage.getItem("careweave_token");
@@ -6,6 +10,7 @@ export function getStoredToken(): string | null {
 
 export function setStoredToken(token: string | null): void {
   if (typeof window === "undefined") return;
+
   if (token) {
     localStorage.setItem("careweave_token", token);
   } else {
@@ -19,10 +24,15 @@ export async function apiRequest<T>(
 ): Promise<T> {
   const token = getStoredToken();
   const headers = new Headers(options.headers || {});
+
   if (token) {
     headers.set("Authorization", `Bearer ${token}`);
   }
-  if (!(options.body instanceof FormData) && !headers.has("Content-Type")) {
+
+  if (
+    !(options.body instanceof FormData) &&
+    !headers.has("Content-Type")
+  ) {
     headers.set("Content-Type", "application/json");
   }
 
@@ -37,6 +47,7 @@ export async function apiRequest<T>(
 
   const text = await res.text();
   let data: unknown = null;
+
   try {
     data = text ? JSON.parse(text) : null;
   } catch {
@@ -45,7 +56,9 @@ export async function apiRequest<T>(
 
   if (!res.ok) {
     const errObj = data as { detail?: string } | null;
-    throw new Error(errObj?.detail || `Request failed with status ${res.status}`);
+    throw new Error(
+      errObj?.detail || `Request failed with status ${res.status}`
+    );
   }
 
   return data as T;
