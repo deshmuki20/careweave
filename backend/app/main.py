@@ -63,16 +63,15 @@ app.include_router(reporting.router, prefix=API_PREFIX)
 app.include_router(orchestrator.router, prefix=API_PREFIX)
 app.include_router(notifications.router, prefix=API_PREFIX)
 
-
 @app.get("/health", tags=["System"])
 def health_check():
     return {
         "status": "healthy",
         "service": settings.app_name,
-        "mode": "local_adapters" if settings.use_local_adapters else "aws_cloud",
+        "database": settings.database_provider,
+        "storage": settings.storage_provider,
         "groq_configured": bool(settings.groq_api_key.strip()),
     }
-
 
 # AWS Lambda ASGI adapter for Amazon API Gateway
 handler = Mangum(app, lifespan="auto")
