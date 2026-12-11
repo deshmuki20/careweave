@@ -10,9 +10,17 @@ import {
   ShieldCheck,
   Siren,
   Stethoscope,
+  type LucideIcon,
 } from "lucide-react";
 
-const DOMAINS = [
+interface DomainItem {
+  title: string;
+  desc: string;
+  icon: LucideIcon;
+  color: string;
+}
+
+const DOMAINS: DomainItem[] = [
   {
     title: "Personal Healthcare Assistant",
     desc: "Manage your health profile, upload medical reports, understand medical terminology, and track wellness reminders.",
@@ -42,7 +50,6 @@ const DOMAINS = [
 export default function LandingPage() {
   return (
     <div className="min-h-screen bg-gradient-to-b from-white via-slate-50 to-teal-50/40">
-
       {/* Header */}
       <header className="mx-auto flex max-w-6xl items-center justify-between px-6 py-5">
         <div className="flex items-center gap-2.5">
@@ -72,12 +79,11 @@ export default function LandingPage() {
 
       {/* Main */}
       <main className="mx-auto max-w-6xl px-6 pb-20 pt-10">
-
         {/* Hero */}
         <section className="mx-auto max-w-3xl text-center">
           <div className="mb-4 inline-flex items-center gap-2 rounded-full border border-teal-200 bg-teal-50 px-3.5 py-1 text-xs font-semibold text-teal-800">
             <Bot className="h-3.5 w-3.5" />
-            Powered by LangGraph AI Orchestration & Groq
+            Powered by LangGraph AI Orchestration &amp; Groq
           </div>
 
           <h1 className="text-4xl font-extrabold tracking-tight text-slate-900 sm:text-5xl">
@@ -85,10 +91,9 @@ export default function LandingPage() {
           </h1>
 
           <p className="mt-5 text-base leading-relaxed text-slate-600 sm:text-lg">
-            CareWeave AI brings personal healthcare assistance,
-            doctor coordination, emergency support, and public
-            healthcare reporting together through one intelligent
-            coordination platform.
+            CareWeave AI brings personal healthcare assistance, doctor
+            coordination, emergency support, and public healthcare reporting
+            together through one intelligent coordination platform.
           </p>
 
           <div className="mt-8 flex flex-wrap justify-center gap-4">
@@ -132,7 +137,6 @@ export default function LandingPage() {
 
         {/* Architecture & Safety */}
         <section className="mt-14 grid gap-6 rounded-2xl border border-slate-200 bg-white p-8 shadow-sm md:grid-cols-3">
-
           <div className="flex items-start gap-3">
             <Bot className="mt-0.5 h-5 w-5 shrink-0 text-teal-600" />
 
@@ -142,8 +146,8 @@ export default function LandingPage() {
               </h3>
 
               <p className="mt-1 text-xs leading-relaxed text-slate-600">
-                Classifies user intent and routes requests to
-                the appropriate domain agents.
+                Classifies user intent and routes requests to the appropriate
+                domain agents.
               </p>
             </div>
           </div>
@@ -153,12 +157,12 @@ export default function LandingPage() {
 
             <div>
               <h3 className="text-sm font-bold text-slate-900">
-                Safety & Clinical Guardrails
+                Safety &amp; Clinical Guardrails
               </h3>
 
               <p className="mt-1 text-xs leading-relaxed text-slate-600">
-                Includes safety boundaries, emergency confirmation,
-                and human review for sensitive actions.
+                Includes safety boundaries, emergency confirmation, and human
+                review for sensitive actions.
               </p>
             </div>
           </div>
@@ -172,12 +176,11 @@ export default function LandingPage() {
               </h3>
 
               <p className="mt-1 text-xs leading-relaxed text-slate-600">
-                Designed for modular integration with AWS services
-                including S3, DynamoDB, SNS, and CloudWatch.
+                Designed for modular integration with AWS services including S3,
+                DynamoDB, SNS, and CloudWatch.
               </p>
             </div>
           </div>
-
         </section>
       </main>
     </div>
