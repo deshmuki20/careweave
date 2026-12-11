@@ -20,11 +20,7 @@ class NotificationAdapter:
         self.settings = get_settings()
         self.repo = get_repository("notifications")
         self._sns = None
-        if not self.settings.use_local_adapters and (
-            self.settings.sns_notifications_topic_arn or self.settings.sns_emergency_topic_arn
-        ):
-            self._sns = boto3.client("sns", region_name=self.settings.aws_region)
-
+        
     def send_notification(
         self,
         user_id: str,
