@@ -20,8 +20,7 @@ class AuditAndMonitoringAdapter:
         self.settings = get_settings()
         self.audit_repo = get_repository("audit_logs")
         self._cw = None
-        if not self.settings.use_local_adapters:
-            self._cw = boto3.client("cloudwatch", region_name=self.settings.aws_region)
+       
 
     def record_audit(
         self,
