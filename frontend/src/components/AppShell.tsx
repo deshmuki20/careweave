@@ -2,7 +2,7 @@
 
 import { useState } from "react";
 import Link from "next/link";
-import { usePathname } from "next/navigation";
+import { usePathname, useRouter } from "next/navigation";
 import {
   Activity,
   Bot,
@@ -41,8 +41,10 @@ export function AppShell({
   subtitle?: string;
   children: React.ReactNode;
 }) {
-  const { user, loading } = useAuth();
-const pathname = usePathname();
+  const { user, loading, logout } = useAuth();
+  const pathname = usePathname();
+  const router = useRouter();
+  const [mobileOpen, setMobileOpen] = useState(false);
 
   if (loading || !user) {
     return (
@@ -131,20 +133,20 @@ const pathname = usePathname();
       </div>
     </div>
   );
-const [mobileOpen, setMobileOpen] = useState(false);
+
   return (
     <div className="min-h-screen bg-slate-50 lg:flex">
       {/* Desktop Sidebar */}
       <div className="mt-6 border-t border-slate-200 pt-4">
-  <div className="rounded-xl bg-teal-50 px-3 py-3">
-    <p className="text-sm font-semibold text-teal-800">
-      Guest Demo Mode
-    </p>
-    <p className="mt-1 text-xs text-teal-700">
-      Exploring CareWeave AI
-    </p>
-  </div>
-</div>
+        <div className="rounded-xl bg-teal-50 px-3 py-3">
+          <p className="text-sm font-semibold text-teal-800">
+            Guest Demo Mode
+          </p>
+          <p className="mt-1 text-xs text-teal-700">
+            Exploring CareWeave AI
+          </p>
+        </div>
+      </div>
 
       {/* Mobile Drawer */}
       {mobileOpen && (
