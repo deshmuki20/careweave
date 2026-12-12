@@ -31,9 +31,9 @@ async def lifespan(_app: FastAPI):
         "Starting CareWeave AI backend",
         extra={
             "extra_fields": {
-               "db_provider": settings.database_provider,
-"storage_provider": settings.storage_provider,
-"env": settings.app_env,
+                "db_provider": settings.database_provider,
+                "storage_provider": settings.storage_provider,
+                "env": settings.app_env,
             }
         },
     )
@@ -48,9 +48,20 @@ app = FastAPI(
     lifespan=lifespan,
 )
 
+cors_allow_origins = list(
+    dict.fromkeys(
+        [*settings.cors_origins_list, "https://careweave-1.onrender.com"]
+    )
+)
+
+logger.info(
+    "Configured CORS origins",
+    extra={"extra_fields": {"cors_origins": cors_allow_origins}},
+)
+
 app.add_middleware(
     CORSMiddleware,
-    allow_origins=settings.cors_origins_list,
+    allow_origins=cors_allow_origins,
     allow_credentials=True,
     allow_methods=["*"],
     allow_headers=["*"],
