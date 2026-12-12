@@ -1,13 +1,28 @@
 """Supabase PostgreSQL repository adapter."""
 
-import json
-import psycopg
-from psycopg.rows import dict_row
+def put_item(self, item: dict) -> dict:
+        pk_value = str(item[self.pk_name])
+        sk_value = str(item.get(self.sk_name) or "") if self.sk_name else ""
 
-from app.core.config import get_settings
-INSERT INTO public.careweave_entities
-(table_name, pk_value, sk_value, data, updated_at)
-
+        with self._connect() as conn:
+            conn.execute(
+                """
+                INSERT INTO public.careweave_entities
+                    (table_name, pk_value, sk_value, data, created_at, updated_at)
+                VALUES (%s, %s, %s, %s::jsonb, NOW(), NOW())
+                ON CONFLICT (table_name, pk_value, sk_value)
+                DO UPDATE SET
+                    data = EXCLUDED.data,
+                    updated_at = NOW()
+                """,
+                (
+                    self.table_name,
+                    pk_value,
+                    sk_value,
+                    json.dumps(item, default=str),
+                ),
+            )
+        return item
 class SupabaseTableRepository:
 
     def __init__(self, table_name: str, schema: dict):
