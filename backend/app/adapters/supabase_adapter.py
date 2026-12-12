@@ -5,7 +5,8 @@ import psycopg
 from psycopg.rows import dict_row
 
 from app.core.config import get_settings
-
+INSERT INTO public.careweave_entities
+(table_name, pk_value, sk_value, data, updated_at)
 
 class SupabaseTableRepository:
 
