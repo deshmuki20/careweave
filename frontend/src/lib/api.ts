@@ -1,7 +1,6 @@
 const API_BASE = (
-  process.env.NEXT_PUBLIC_API_URL || "https://careweave-qkxl.onrender.com"
+  process.env.NEXT_PUBLIC_API_URL || "https://careweave-qkxl.onrender.com/api/v1"
 ).replace(/\/+$/, "");
-
 export function getGuestId(): string {
   if (typeof window === "undefined") {
     return "server-guest";
