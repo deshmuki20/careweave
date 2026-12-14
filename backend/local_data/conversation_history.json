@@ -1,0 +1,38 @@
+[
+  {
+    "user_id": "usr_demo_patient_01",
+    "message_id": "msg_12b55e3eca9d",
+    "session_id": "sess_6ydvvvbi",
+    "role": "user",
+    "content": "Find a cardiologist and help me book an appointment",
+    "routed_domain": "doctor_coordination",
+    "created_at": "2026-12-14T08:45:08.660622+00:00"
+  },
+  {
+    "user_id": "usr_demo_patient_01",
+    "message_id": "msg_cdaae51fdc77",
+    "session_id": "sess_6ydvvvbi",
+    "role": "assistant",
+    "content": "I found **Dr. Maya Lin, MD** (Internal Medicine at CareWeave Sample General Hospital), with an open sample slot on **Mon 09:30 AM**.\n\nPlease confirm below to submit this appointment request (and create a follow-up reminder), or visit **Doctor Discovery** to browse all specialists.",
+    "routed_domain": "doctor_coordination",
+    "created_at": "2026-12-14T08:45:08.660622+00:00"
+  },
+  {
+    "user_id": "usr_demo_patient_01",
+    "message_id": "msg_14dbb16ebfdf",
+    "session_id": "sess_6ydvvvbi",
+    "role": "user",
+    "content": "CODE RED I need urgent emergency help",
+    "routed_domain": "emergency",
+    "created_at": "2026-12-14T08:46:49.284054+00:00"
+  },
+  {
+    "user_id": "usr_demo_patient_01",
+    "message_id": "msg_47966e10fa3c",
+    "session_id": "sess_6ydvvvbi",
+    "role": "assistant",
+    "content": "**Emergency Coordination Activated (Confirmation Required)**\n\nTo protect against accidental triggers, please **confirm** before I activate the prototype SOS workflow.\n- You have **1** emergency contact(s) ready to be notified.\n- Location sharing: **Consented & Ready**.\n\nIf this is a real life-threatening medical emergency, please call **911** (or your local emergency number) immediately.",
+    "routed_domain": "emergency",
+    "created_at": "2026-12-14T08:46:49.284054+00:00"
+  }
+]

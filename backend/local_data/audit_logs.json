@@ -1,0 +1,22 @@
+[
+  {
+    "user_id": "usr_demo_patient_01",
+    "audit_id": "aud_dc3b1ffab58c",
+    "actor_role": "patient",
+    "action": "user_login",
+    "resource_type": "User",
+    "resource_id": "usr_demo_patient_01",
+    "details": {},
+    "created_at": "2026-12-14T08:43:15.949331+00:00"
+  },
+  {
+    "user_id": "usr_demo_patient_01",
+    "audit_id": "aud_e2945b2a495f",
+    "actor_role": "patient",
+    "action": "user_login",
+    "resource_type": "User",
+    "resource_id": "usr_demo_patient_01",
+    "details": {},
+    "created_at": "2026-12-14T08:43:50.453758+00:00"
+  }
+]

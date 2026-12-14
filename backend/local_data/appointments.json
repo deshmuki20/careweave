@@ -1,0 +1,19 @@
+[
+  {
+    "user_id": "usr_demo_patient_01",
+    "appointment_id": "apt_demo_01",
+    "doctor_id": "doc_sample_01",
+    "doctor_name": "Dr. Maya Lin, MD",
+    "specialty": "Internal Medicine",
+    "hospital_name": "CareWeave Sample General Hospital",
+    "preferred_slot": "Thu 11:00 AM",
+    "reason": "Annual preventive wellness checkup and lab review (sample)",
+    "consultation_type": "in_person",
+    "share_health_summary_consent": true,
+    "status": "confirmed",
+    "notes": "Sample appointment pre-seeded for demo exploration.",
+    "is_sample_data": true,
+    "created_at": "2026-12-14T08:39:28.186203+00:00",
+    "updated_at": "2026-12-14T08:39:28.186203+00:00"
+  }
+]

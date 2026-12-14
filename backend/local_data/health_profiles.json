@@ -1,0 +1,19 @@
+[
+  {
+    "user_id": "usr_demo_patient_01",
+    "age": 34,
+    "blood_type": "O+",
+    "allergies": [
+      "Penicillin"
+    ],
+    "chronic_conditions": [
+      "Mild seasonal asthma"
+    ],
+    "current_medications": [
+      "Vitamin D3 1000 IU (daily supplement)"
+    ],
+    "medical_history_notes": "Synthetic demo profile. Annual checkups up to date.",
+    "emergency_trigger_keyword": "CODE RED",
+    "updated_at": "2026-12-14T08:39:28.186203+00:00"
+  }
+]

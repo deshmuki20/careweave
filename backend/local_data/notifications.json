@@ -1,0 +1,12 @@
+[
+  {
+    "user_id": "usr_demo_patient_01",
+    "notification_id": "notif_demo_01",
+    "channel": "local_in_app",
+    "title": "Welcome to CareWeave AI",
+    "message": "Your connected healthcare ecosystem is ready. Explore AI orchestration, records, doctors, SOS safety, and public reporting.",
+    "domain": "general",
+    "is_read": false,
+    "created_at": "2026-12-14T08:39:28.186203+00:00"
+  }
+]

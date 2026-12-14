@@ -1,0 +1,140 @@
+[
+  {
+    "doctor_id": "doc_sample_01",
+    "full_name": "Dr. Maya Lin, MD",
+    "specialty": "Internal Medicine",
+    "hospital_name": "CareWeave Sample General Hospital",
+    "city": "Metroville",
+    "latitude": 37.7795,
+    "longitude": -122.4193,
+    "years_experience": 12,
+    "bio": "Sample physician profile focused on preventive primary care, chronic condition coordination, and lab literacy.",
+    "languages": [
+      "English",
+      "Mandarin"
+    ],
+    "available_slots": [
+      "Mon 09:30 AM",
+      "Tue 02:00 PM",
+      "Thu 11:00 AM",
+      "Fri 03:30 PM"
+    ],
+    "rating": 4.9,
+    "consultation_mode": "hybrid",
+    "is_sample_data": true
+  },
+  {
+    "doctor_id": "doc_sample_02",
+    "full_name": "Dr. Arjun Patel, MD",
+    "specialty": "Cardiology",
+    "hospital_name": "Harborview Sample Heart Institute",
+    "city": "Metroville",
+    "latitude": 37.7849,
+    "longitude": -122.4094,
+    "years_experience": 15,
+    "bio": "Sample cardiology specialist focusing on blood pressure wellness, lipid management, and non-invasive diagnostics.",
+    "languages": [
+      "English",
+      "Hindi",
+      "Gujarati"
+    ],
+    "available_slots": [
+      "Mon 01:00 PM",
+      "Wed 10:00 AM",
+      "Fri 09:00 AM"
+    ],
+    "rating": 4.8,
+    "consultation_mode": "in_person",
+    "is_sample_data": true
+  },
+  {
+    "doctor_id": "doc_sample_03",
+    "full_name": "Dr. Elena Alvarez, MD",
+    "specialty": "Pediatrics",
+    "hospital_name": "Sunridge Sample Children's Clinic",
+    "city": "Bayview",
+    "latitude": 37.7685,
+    "longitude": -122.4295,
+    "years_experience": 9,
+    "bio": "Sample pediatric care specialist supporting family wellness, routine checkups, and immunization scheduling.",
+    "languages": [
+      "English",
+      "Spanish"
+    ],
+    "available_slots": [
+      "Tue 09:00 AM",
+      "Wed 03:00 PM",
+      "Thu 10:30 AM"
+    ],
+    "rating": 4.9,
+    "consultation_mode": "hybrid",
+    "is_sample_data": true
+  },
+  {
+    "doctor_id": "doc_sample_04",
+    "full_name": "Dr. Samuel Okafor, MD",
+    "specialty": "Endocrinology",
+    "hospital_name": "CareWeave Sample General Hospital",
+    "city": "Metroville",
+    "latitude": 37.7752,
+    "longitude": -122.4351,
+    "years_experience": 11,
+    "bio": "Sample endocrinology specialist assisting with metabolic wellness, thyroid care, and diabetes education.",
+    "languages": [
+      "English"
+    ],
+    "available_slots": [
+      "Mon 11:30 AM",
+      "Thu 02:30 PM",
+      "Fri 01:00 PM"
+    ],
+    "rating": 4.7,
+    "consultation_mode": "telehealth",
+    "is_sample_data": true
+  },
+  {
+    "doctor_id": "doc_sample_05",
+    "full_name": "Dr. Hannah Brooks, MD",
+    "specialty": "Pulmonology",
+    "hospital_name": "Northgate Sample Medical Center",
+    "city": "Northgate",
+    "latitude": 37.7912,
+    "longitude": -122.4018,
+    "years_experience": 14,
+    "bio": "Sample respiratory care specialist supporting asthma action plans, sleep wellness, and lung function reviews.",
+    "languages": [
+      "English",
+      "French"
+    ],
+    "available_slots": [
+      "Tue 11:00 AM",
+      "Wed 01:30 PM",
+      "Fri 10:00 AM"
+    ],
+    "rating": 4.8,
+    "consultation_mode": "hybrid",
+    "is_sample_data": true
+  },
+  {
+    "doctor_id": "doc_sample_06",
+    "full_name": "Dr. Priya Nair, MD",
+    "specialty": "Dermatology",
+    "hospital_name": "Bayfront Sample Specialty Clinic",
+    "city": "Bayview",
+    "latitude": 37.7634,
+    "longitude": -122.4121,
+    "years_experience": 8,
+    "bio": "Sample dermatology clinician offering skin health screenings and telehealth follow-ups.",
+    "languages": [
+      "English",
+      "Malayalam"
+    ],
+    "available_slots": [
+      "Mon 03:00 PM",
+      "Thu 09:30 AM"
+    ],
+    "rating": 4.7,
+    "consultation_mode": "telehealth",
+    "is_sample_data": true
+  }
+]

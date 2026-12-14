@@ -1,0 +1,22 @@
+[
+  {
+    "report_id": "rpt_demo_01",
+    "tracking_id": "CW-RPT-1001",
+    "user_id": "usr_demo_patient_01",
+    "category": "wait_times",
+    "facility_or_subject": "Metroville Sample Outpatient Clinic",
+    "description": "Synthetic sample report: Extended outpatient check-in queue delays reported during Monday morning hours.",
+    "location_consent": true,
+    "location_text": "Metroville Central District",
+    "latitude": 37.7795,
+    "longitude": -122.4193,
+    "evidence_file_name": null,
+    "evidence_storage_key": null,
+    "status": "under_review",
+    "reviewer_notes": "Assigned to human operations reviewer for verification.",
+    "reviewed_by": "usr_demo_admin_01",
+    "human_review_notice": "Reports undergo authorized human review before any action is taken.",
+    "created_at": "2026-12-14T08:39:28.186203+00:00",
+    "updated_at": "2026-12-14T08:39:28.186203+00:00"
+  }
+]

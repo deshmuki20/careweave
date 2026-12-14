@@ -1,0 +1,22 @@
+[
+  {
+    "user_id": "usr_demo_patient_01",
+    "reminder_id": "rem_demo_01",
+    "title": "Evening Hydration & Inhaler Check",
+    "category": "wellness",
+    "schedule_time": "Daily at 08:00 PM",
+    "notes": "Synthetic sample wellness reminder.",
+    "completed": false,
+    "created_at": "2026-12-14T08:39:28.186203+00:00"
+  },
+  {
+    "user_id": "usr_demo_patient_01",
+    "reminder_id": "rem_demo_02",
+    "title": "Annual Lipid Panel Follow-up",
+    "category": "checkup",
+    "schedule_time": "Next Tuesday 10:00 AM",
+    "notes": "Bring latest lab summary to sample consultation.",
+    "completed": false,
+    "created_at": "2026-12-14T08:39:28.186203+00:00"
+  }
+]
